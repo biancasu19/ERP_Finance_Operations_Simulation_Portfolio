@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>ERP 財務與營運流程模擬平台 Dashboard</title>
+<style>
+body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 0; background:#f6f7f9; color:#222; }
+header { background:#1f2937; color:white; padding:24px 36px; }
+section { margin:24px 36px; background:white; border-radius:14px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+h1,h2 { margin-top:0; }
+.kpi { display:grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap:16px; }
+.card { background:#f3f4f6; padding:18px; border-radius:12px; }
+.card small { color:#666; }
+.card strong { display:block; font-size:26px; margin-top:8px; }
+.flow { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.node { background:#e8f0fe; padding:12px 16px; border-radius:10px; font-weight:bold; }
+.arrow { color:#666; font-size:22px; }
+.bar-row { display:grid; grid-template-columns:110px 1fr 110px; gap:12px; align-items:center; margin:12px 0; }
+.bar { background:#e5e7eb; height:22px; border-radius:20px; overflow:hidden; }
+.bar div { background:#4b5563; height:100%; }
+table { border-collapse: collapse; width:100%; font-size:14px; }
+th,td { border-bottom:1px solid #e5e7eb; padding:10px; text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.ok { color:#067647; font-weight:bold; }
+.bad { color:#b42318; font-weight:bold; }
+.note { background:#fff7ed; border-left:5px solid #fb923c; padding:14px 18px; border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+<h1>ERP 財務與營運流程模擬平台</h1>
+<p>Python 自動產生銷售、採購、生產、庫存、成本、AR/AP 與總帳資料，展示 ERP 各模組上下游資料串接與勾稽邏輯。</p>
+</header>
+
+<section>
+<h2>一、ERP 模組串接架構</h2>
+<div class="flow"><div class="node">銷售訂單 SO</div><div class="arrow">→</div><div class="node">AR 應收立帳</div><div class="arrow">→</div><div class="node">收款沖帳</div><div class="arrow">→</div><div class="node">GL 總帳</div></div><br>
+<div class="flow"><div class="node">採購 PO</div><div class="arrow">→</div><div class="node">原料入庫</div><div class="arrow">→</div><div class="node">AP 應付立帳</div><div class="arrow">→</div><div class="node">付款沖帳</div><div class="arrow">→</div><div class="node">GL 總帳</div></div><br>
+<div class="flow"><div class="node">BOM/製令 MO</div><div class="arrow">→</div><div class="node">領料</div><div class="arrow">→</div><div class="node">WIP</div><div class="arrow">→</div><div class="node">完工入庫</div><div class="arrow">→</div><div class="node">COGS/損益</div></div>
+</section>
+
+<section>
+<h2>二、經營 KPI</h2>
+<div class="kpi">
+<div class="card"><small>銷貨收入</small><strong>389,900</strong></div>
+<div class="card"><small>銷貨成本</small><strong>207,064</strong></div>
+<div class="card"><small>毛利率</small><strong>46.89%</strong></div>
+<div class="card"><small>期末現金</small><strong>619,385</strong></div>
+<div class="card"><small>AR 未收款</small><strong>202,335</strong></div>
+<div class="card"><small>AP 未付款</small><strong>41,160</strong></div>
+<div class="card"><small>原料庫存</small><strong>238,700</strong></div>
+<div class="card"><small>製成品庫存</small><strong>124,524</strong></div>
+</div>
+</section>
+
+<section>
+<h2>三、Dashboard 指標比較</h2>
+<div class="bar-row"><span>銷貨收入</span><div class="bar"><div style="width:100.0%"></div></div><strong>389,900</strong></div>
+<div class="bar-row"><span>銷貨成本</span><div class="bar"><div style="width:53.1%"></div></div><strong>207,064</strong></div>
+<div class="bar-row"><span>毛利</span><div class="bar"><div style="width:46.9%"></div></div><strong>182,836</strong></div>
+<div class="bar-row"><span>AR未收款</span><div class="bar"><div style="width:51.9%"></div></div><strong>202,335</strong></div>
+<div class="bar-row"><span>AP未付款</span><div class="bar"><div style="width:10.6%"></div></div><strong>41,160</strong></div>
+</section>
+
+<section>
+<h2>四、AR 應收帳款子帳</h2>
+<table><tr><th>發票</th><th>客戶</th><th>產品</th><th>數量</th><th>含稅發票</th><th>已收款</th><th>未收款</th></tr><tr><td>INV202606-001</td><td>C001</td><td>P001</td><td>50</td><td>95,550</td><td>95,550</td><td>0</td></tr>
+<tr><td>INV202606-002</td><td>C002</td><td>P002</td><td>90</td><td>111,510</td><td>111,510</td><td>0</td></tr>
+<tr><td>INV202606-003</td><td>C003</td><td>P001</td><td>60</td><td>113,400</td><td>0</td><td>113,400</td></tr>
+<tr><td>INV202606-004</td><td>C001</td><td>P002</td><td>70</td><td>88,935</td><td>0</td><td>88,935</td></tr></table>
+</section>
+
+<section>
+<h2>五、AP 應付帳款子帳</h2>
+<table><tr><th>發票</th><th>供應商</th><th>材料</th><th>數量</th><th>含稅發票</th><th>已付款</th><th>未付款</th></tr><tr><td>APINV202606-001</td><td>S001</td><td>M001</td><td>300</td><td>58,275</td><td>58,275</td><td>0</td></tr>
+<tr><td>APINV202606-002</td><td>S002</td><td>M002</td><td>500</td><td>29,400</td><td>29,400</td><td>0</td></tr>
+<tr><td>APINV202606-003</td><td>S001</td><td>M003</td><td>400</td><td>41,160</td><td>0</td><td>41,160</td></tr></table>
+</section>
+
+<section>
+<h2>六、標準成本 vs 實際成本差異</h2>
+<table><tr><th>製令</th><th>產品</th><th>標準總成本</th><th>實際總成本</th><th>差異</th><th>差異率</th><th>狀態</th></tr><tr><td>MO202606-001</td><td>P001</td><td>95,300</td><td>99,960</td><td>4,660</td><td>4.89%</td><td>正常</td></tr>
+<tr><td>MO202606-002</td><td>P002</td><td>76,960</td><td>78,828</td><td>1,868</td><td>2.43%</td><td>正常</td></tr></table>
+</section>
+
+<section>
+<h2>七、勾稽檢查</h2>
+<table><tr><th>檢查項目</th><th>子帳/明細</th><th>總帳</th><th>差異</th></tr><tr><td>應收帳款子帳餘額 = 總帳應收帳款</td><td>202,335</td><td>202,335</td><td class="ok">0</td></tr>
+<tr><td>應付帳款子帳餘額 = 總帳應付帳款</td><td>41,160</td><td>41,160</td><td class="ok">0</td></tr>
+<tr><td>原料庫存明細 = 總帳原料庫存</td><td>238,700</td><td>238,700</td><td class="ok">0</td></tr>
+<tr><td>製成品庫存明細 = 總帳製成品庫存</td><td>124,524</td><td>124,524</td><td class="ok">0</td></tr>
+<tr><td>試算表借貸平衡</td><td>2,241,405</td><td>2,241,405</td><td class="ok">0</td></tr></table>
+<div class="note">所有檢查項目差異為 0，代表 AR、AP、庫存明細與 GL 總帳可相互勾稽，符合 ERP 資料串接邏輯。</div>
+</section>
+
+</body>
+</html>

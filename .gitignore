@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+
+output/ppt/preview/
+output/**/*.inspect.ndjson
+
+.DS_Store
+Thumbs.db
